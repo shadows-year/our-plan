@@ -3,175 +3,249 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>2026寒假每日学习计划</title>
+    <title>2026寒假计划</title>
     <style>
         :root {
-            --primary-color: #4a7c59; /* 自然绿，契合原图植物背景 */
-            --bg-color: #fdfaf1;      /* 米白色背景 */
-            --text-color: #333;
-            --accent-color: #e67e22;
+            --primary: #556b2f; /* 深橄榄绿 */
+            --secondary: #a3b18a; /* 鼠尾草绿 */
+            --accent: #e67e22; /* 活力橙 */
+            --bg: #f8f9fa;
+            --card-bg: rgba(255, 255, 255, 0.9);
         }
 
         body {
-            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-color);
+            font-family: 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+            background: linear-gradient(135deg, #fdfaf1 0%, #e8f5e9 100%);
+            color: #333;
             margin: 0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
+            padding: 20px;
             min-height: 100vh;
         }
 
         .container {
-            width: 90%;
-            max-width: 600px;
-            background: white;
-            padding: 40px;
-            border-radius: 20px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* 头部卡片 */
+        .header-card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 24px;
+            text-align: center;
             box-shadow: 0 10px 30px rgba(0,0,0,0.05);
-            position: relative;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255,255,255,0.8);
+        }
+
+        h1 { margin: 0; color: var(--primary); font-size: 1.8rem; }
+        
+        /* 倒计时样式 */
+        #countdown {
+            font-size: 0.9rem;
+            color: var(--accent);
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        /* 金句样式 */
+        #quote {
+            font-style: italic;
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 15px;
+            padding: 0 20px;
+        }
+
+        /* 进度条 */
+        .progress-container {
+            margin: 20px 0;
+            background: #eee;
+            border-radius: 10px;
+            height: 10px;
             overflow: hidden;
         }
-
-        /* 装饰背景（模仿原图植物感） */
-        .container::before {
-            content: '🌿';
-            position: absolute;
-            bottom: -20px;
-            right: -10px;
-            font-size: 150px;
-            opacity: 0.1;
-            transform: rotate(-15deg);
+        #progress-bar {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--secondary), var(--primary));
+            transition: width 0.5s ease;
         }
 
-        h1 {
-            text-align: center;
-            color: var(--primary-color);
-            font-size: 1.8rem;
-            margin-bottom: 30px;
-            border-bottom: 2px solid #eee;
-            padding-bottom: 10px;
+        /* 任务列表 */
+        .schedule-list {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
         }
 
-        .schedule-item {
+        .item {
             display: flex;
-            align-items: flex-start;
-            margin-bottom: 20px;
-            padding: 10px;
-            transition: all 0.3s ease;
-            border-radius: 10px;
+            align-items: center;
+            padding: 15px;
+            margin-bottom: 12px;
+            border-radius: 15px;
+            background: white;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid #f0f0f0;
             cursor: pointer;
         }
 
-        .schedule-item:hover {
-            background: #f9fdf9;
-            transform: translateX(5px);
+        .item:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
         }
 
-        /* 复选框样式 */
+        .item.done {
+            background: #f1f1f1;
+            opacity: 0.6;
+        }
+
         .checkbox {
-            width: 22px;
-            height: 22px;
-            border: 2px solid var(--primary-color);
-            border-radius: 5px;
+            width: 24px;
+            height: 24px;
+            border: 2px solid var(--secondary);
+            border-radius: 50%;
             margin-right: 15px;
-            margin-top: 4px;
             display: flex;
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
-            transition: background 0.2s;
         }
 
-        .schedule-item.completed .checkbox {
-            background: var(--primary-color);
+        .done .checkbox {
+            background: var(--primary);
+            border-color: var(--primary);
         }
 
-        .schedule-item.completed .checkbox::after {
+        .done .checkbox::after {
             content: '✓';
             color: white;
             font-size: 14px;
         }
 
-        .schedule-item.completed .content {
-            text-decoration: line-through;
-            opacity: 0.6;
-        }
-
-        /* 内容样式 */
-        .content {
-            flex-grow: 1;
-        }
-
-        .time {
+        .time-box {
+            font-family: 'Courier New', Courier, monospace;
+            background: #f0f4f0;
+            color: var(--primary);
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            margin-right: 12px;
             font-weight: bold;
-            color: var(--primary-color);
-            margin-right: 10px;
-            font-size: 1.1rem;
         }
 
-        .title {
-            font-weight: 600;
-            display: block;
-            margin-bottom: 4px;
-        }
+        .task-content .title { font-weight: bold; display: block; }
+        .task-content .desc { font-size: 0.8rem; color: #888; }
 
-        .details {
-            font-size: 0.9rem;
-            color: #666;
-            line-height: 1.4;
-        }
+        .done .task-content { text-decoration: line-through; }
 
-        .footer {
-            margin-top: 30px;
+        footer {
             text-align: center;
-            font-size: 0.8rem;
+            margin-top: 30px;
             color: #999;
+            font-size: 0.8rem;
         }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <h1>📅 2026寒假每日学习生活计划</h1>
+    <div class="header-card">
+        <h1>🌿 2026 寒假成长清单</h1>
+        <div id="countdown">正在计算寒假剩余时间...</div>
+        <div id="quote">"种一棵树最好的时间是十年前，其次是现在。"</div>
+        
+        <div style="margin-top: 20px; font-size: 0.8rem; color: #555;">今日完成进度：<span id="progress-text">0%</span></div>
+        <div class="progress-container">
+            <div id="progress-bar"></div>
+        </div>
+    </div>
 
-    <div id="schedule">
+    <div class="schedule-list" id="task-list">
         </div>
 
-    <div class="footer">
-        自律即自由 · 2026 坚持就是胜利
-    </div>
+    <footer>
+        © 2026 坚持自律 · 向阳而生
+            shadows-year 献上
+    </footer>
 </div>
 
 <script>
-    const data = [
-        { time: "07:00", title: "起床唤醒", detail: "不赖床，听15分钟英语听力" },
-        { time: "07:30-08:30", title: "晨读背诵", detail: "20个新单词 + 2首古诗词/1篇文言文" },
-        { time: "08:40-11:40", title: "理科深度学习", detail: "攻克专题，10道错题重做" },
-        { time: "12:00-13:30", title: "午餐与午休", detail: "补充能量，午睡30分钟" },
-        { time: "14:00-16:30", title: "作业与阅读", detail: "分学科作业，记录3处名著笔记" },
-        { time: "16:30-17:30", title: "体育打卡", detail: "跳绳1000个或慢跑2公里" },
-        { time: "19:30-21:00", title: "复盘与规划", detail: "检查清单，写明日计划完成度" },
-        { time: "22:00", title: "准时熄灯", detail: "远离电子产品，保证9小时睡眠" }
+    const tasks = [
+        { time: "07:00", title: "晨间唤醒", desc: "听15min英语，唤醒大脑" },
+        { time: "07:30", title: "高效背诵", desc: "20词 + 古诗词/文言文" },
+        { time: "08:40", title: "理科专题", desc: "深度思考，解决10道难题" },
+        { time: "12:00", title: "午能补给", desc: "营养午餐 + 30min高质量午睡" },
+        { time: "14:00", title: "综合提升", desc: "分科作业 + 名著深度阅读" },
+        { time: "16:30", title: "体能训练", desc: "跳绳1000次或户外慢跑" },
+        { time: "19:30", title: "晚间总结", desc: "复盘错题，规划明天" },
+        { time: "22:00", title: "静心睡眠", desc: "远离手机，晚安 🌙" }
     ];
 
-    const container = document.getElementById('schedule');
+    const quotes = [
+        "每一个不曾起舞的日子，都是对生命的辜负。",
+        "自律的程度，决定你人生的高度。",
+        "所有的努力，都会在往后的日子里开花结果。",
+        "星光不问赶路人，时光不负有心人。"
+    ];
 
-    data.forEach(item => {
-        const div = document.createElement('div');
-        div.className = 'schedule-item';
-        div.innerHTML = `
-            <div class="checkbox"></div>
-            <div class="content">
-                <span class="title"><span class="time">${item.time}</span> ${item.title}</span>
-                <span class="details">${item.detail}</span>
-            </div>
-        `;
-        div.onclick = () => div.classList.toggle('completed');
-        container.appendChild(div);
-    });
-</script>
+    function init() {
+        // 随机金句
+        document.getElementById('quote').innerText = `"${quotes[Math.floor(Math.random() * quotes.length)]}"`;
 
-</body>
-</html>
+        // 渲染列表
+        const listEl = document.getElementById('task-list');
+        tasks.forEach((task, index) => {
+            const item = document.createElement('div');
+            item.className = 'item';
+            item.innerHTML = `
+                <div class="checkbox"></div>
+                <div class="time-box">${task.time}</div>
+                <div class="task-content">
+                    <span class="title">${task.title}</span>
+                    <span class="desc">${task.desc}</span>
+                </div>
+            `;
+            item.onclick = () => toggleTask(item);
+            listEl.appendChild(item);
+        });
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+    }
+
+    function toggleTask(el) {
+        el.classList.toggle('done');
+        updateProgress();
+    }
+
+    function updateProgress() {
+        const total = tasks.length;
+        const done = document.querySelectorAll('.item.done').length;
+        const percent = Math.round((done / total) * 100);
+        document.getElementById('progress-bar').style.width = percent + '%';
+        document.getElementById('progress-text').innerText = percent + '%';
+    }
+
+    function updateCountdown() {
+        // 假设寒假开学日期是 2026-03-01
+        const target = new Date('2026-03-01T00:00:00');
+        const now = new Date();
+        const diff = target - now;
+
+        if (diff <= 0) {
+            document.getElementById('countdown').innerText = "开学啦，新学期加油！";
+            return;
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / (1000 * 60)) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+
+        document.getElementById('countdown').innerText = `距离开学还剩：${days}天 ${hours}时 ${mins}分 ${secs}秒`;
+    }
+
+    window.onload
